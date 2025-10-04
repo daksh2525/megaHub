@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MegaDiscountHub - Grab the Best Diwali Deals Now!</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a0033 0%, #330066 50%, #1a0033 100%);
+            color: #fff;
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Diwali Lights Animation */
+        .diwali-lights {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .light {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            animation: glow 2s ease-in-out infinite;
+        }
+
+        @keyframes glow {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.5); }
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(90deg, #ff6600, #ff9933, #ffcc00);
+            padding: 20px 0;
+            box-shadow: 0 4px 20px rgba(255, 153, 0, 0.5);
+            position: relative;
+            z-index: 10;
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            text-align: center;
+        }
+
+        .logo {
+            font-size: 2.5em;
+            font-weight: bold;
+            background: linear-gradient(45deg, #fff, #ffd700);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            margin-bottom: 10px;
+        }
+
+        .tagline {
+            color: #fff;
+            font-size: 1.2em;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        /* Countdown Timer */
+        .countdown-banner {
+            background: linear-gradient(90deg, #ff0066, #ff6600);
+            padding: 15px;
+            text-align: center;
+            font-size: 1.3em;
+            font-weight: bold;
+            box-shadow: 0 4px 10px rgba(255, 0, 102, 0.5);
+            position: relative;
+            z-index: 10;
+        }
+
+        #countdown {
+            color: #ffd700;
+            font-size: 1.4em;
+            margin-left: 10px;
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 0 20px;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* Search Bar */
+        .search-section {
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        #searchBar {
+            width: 100%;
+            max-width: 600px;
+            padding: 15px 20px;
+            font-size: 1.1em;
+            border: 3px solid #ff9933;
+            border-radius: 50px;
+            outline: none;
+            background: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 4px 15px rgba(255, 153, 51, 0.3);
+            transition: all 0.3s;
+        }
+
+        #searchBar:focus {
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(255, 153, 51, 0.5);
+        }
+
+        /* Filter Bar */
+        .filter-bar {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 40px;
+        }
+
+        .filter-btn {
+            padding: 12px 30px;
+            background: linear-gradient(135deg, #ff6600, #ff9933);
+            border: none;
+            border-radius: 50px;
+            color: #fff;
+            font-size: 1em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(255, 102, 0, 0.3);
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(255, 153, 51, 0.6);
+            background: linear-gradient(135deg, #ffd700, #ffcc00);
+            color: #333;
+        }
+
+        /* Product Grid */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+            animation: fadeIn 0.8s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Product Card */
+        .product-card {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.05));
+            border: 2px solid rgba(255, 153, 51, 0.3);
+            border-radius: 20px;
+            padding: 20px;
+            text-align: center;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            backdrop-filter: blur(10px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255, 215, 0, 0.1), transparent);
+            transform: rotate(45deg);
+            transition: all 0.5s;
+        }
+
+        .product-card:hover::before {
+            left: 100%;
+        }
+
+        .product-card:hover {
+            transform: translateY(-15px) scale(1.05);
+            box-shadow: 0 20px 40px rgba(255, 153, 51, 0.4),
+                        0 0 30px rgba(255, 215, 0, 0.3);
+            border-color: #ffd700;
+        }
+
+        .product-image {
+            width: 100%;
+            height: 200px;
+            object-fit: contain;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 10px;
+        }
+
+        .product-name {
+            font-size: 1.2em;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #ffd700;
+        }
+
+        .price-section {
+            margin: 15px 0;
+        }
+
+        .old-price {
+            text-decoration: line-through;
+            color: #ff6666;
+            font-size: 1em;
+            margin-right: 10px;
+        }
+
+        .new-price {
+            color: #00ff88;
+            font-size: 1.5em;
+            font-weight: bold;
+        }
+
+        .discount-badge {
+            display: inline-block;
+            background: #ff0066;
+            color: #fff;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            margin-top: 5px;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .buy-btn {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 50px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+            font-size: 0.95em;
+        }
+
+        .amazon-btn {
+            background: linear-gradient(135deg, #ff9900, #ffb84d);
+            color: #000;
+        }
+
+        .flipkart-btn {
+            background: linear-gradient(135deg, #2874f0, #5a9df7);
+            color: #fff;
+        }
+
+        .buy-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(255, 153, 0, 0.5);
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(90deg, #1a0033, #330066);
+            padding: 40px 20px;
+            text-align: center;
+            margin-top: 60px;
+            border-top: 3px solid #ff9933;
+            position: relative;
+            z-index: 10;
+        }
+
+        .social-links {
+            margin: 20px 0;
+        }
+
+        .social-links a {
+            color: #ffd700;
+            text-decoration: none;
+            margin: 0 15px;
+            font-size: 1.1em;
+            transition: all 0.3s;
+        }
+
+        .social-links a:hover {
+            color: #ff9933;
+            transform: scale(1.2);
+            display: inline-block;
+        }
+
+        .footer-note {
+            color: #ff9933;
+            font-style: italic;
+            margin: 15px 0;
+        }
+
+        .copyright {
+            color: #999;
+            font-size: 0.9em;
+        }
+
+        /* No Results Message */
+        .no-results {
+            text-align: center;
+            font-size: 1.5em;
+            color: #ff9933;
+            margin: 50px 0;
+            display: none;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .logo {
+                font-size: 2em;
+            }
+
+            .tagline {
+                font-size: 1em;
+            }
+
+            .countdown-banner {
+                font-size: 1em;
+            }
+
+            #countdown {
+                font-size: 1.2em;
+            }
+
+            .filter-btn {
+                padding: 10px 20px;
+                font-size: 0.9em;
+            }
+
+            .product-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+                gap: 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .product-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .button-group {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Diwali Lights Background -->
+    <div class="diwali-lights" id="lights"></div>
+
+    <!-- Header -->
+    <header>
+        <div class="header-content">
+            <div class="logo">🪔 MegaDiscountHub 🪔</div>
+            <div class="tagline">Grab the Best Diwali Deals Now!</div>
+        </div>
+    </header>
+
+    <!-- Countdown Banner -->
+    <div class="countdown-banner">
+        🎉 Diwali Sale Ends In: <span id="countdown">Loading...</span> 🎉
+    </div>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Search Bar -->
+        <div class="search-section">
+            <input type="text" id="searchBar" placeholder="🔍 Search for amazing deals...">
+        </div>
+
+        <!-- Filter Bar -->
+        <div class="filter-bar">
+            <button class="filter-btn active" data-category="all">All Deals</button>
+            <button class="filter-btn" data-category="Mobiles">Mobiles</button>
+            <button class="filter-btn" data-category="Electronics">Electronics</button>
+            <button class="filter-btn" data-category="Fashion">Fashion</button>
+            <button class="filter-btn" data-category="Home Decor">Home Decor</button>
+        </div>
+
+        <!-- Product Grid -->
+        <div class="product-grid" id="productGrid"></div>
+        <div class="no-results" id="noResults">No products found 😢</div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="social-links">
+            <a href="https://facebook.com" target="_blank">📘 Facebook</a>
+            <a href="https://twitter.com" target="_blank">🐦 Twitter</a>
+            <a href="https://instagram.com" target="_blank">📸 Instagram</a>
+            <a href="https://youtube.com" target="_blank">📺 YouTube</a>
+        </div>
+        <div class="footer-note">💰 Deals updated daily | Best prices guaranteed!</div>
+        <div class="copyright">© 2025 MegaDiscountHub. All rights reserved.</div>
+    </footer>
+
+    <script>
+        // Product Data
+        const products = [
+            {
+                name: "OnePlus Nord CE4",
+                image: "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400",
+                amazonLink: "https://amzn.to/oneplus-nord",
+                flipkartLink: "https://fkrt.it/oneplus-nord",
+                oldPrice: "₹29,999",
+                newPrice: "₹24,499",
+                category: "Mobiles"
+            },
+            {
+                name: "Samsung Galaxy M34",
+                image: "https://images.unsplash.com/photo-1610945415295-d9bbf067e59c?w=400",
+                amazonLink: "https://amzn.to/samsung-m34",
+                flipkartLink: "https://fkrt.it/samsung-m34",
+                oldPrice: "₹24,999",
+                newPrice: "₹18,999",
+                category: "Mobiles"
+            },
+            {
+                name: "Sony WH-1000XM5 Headphones",
+                image: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400",
+                amazonLink: "https://amzn.to/sony-headphones",
+                flipkartLink: "https://fkrt.it/sony-headphones",
+                oldPrice: "₹32,990",
+                newPrice: "₹26,990",
+                category: "Electronics"
+            },
+            {
+                name: "Apple Watch Series 9",
+                image: "https://images.unsplash.com/photo-1434494878577-86c23bcb06b9?w=400",
+                amazonLink: "https://amzn.to/apple-watch",
+                flipkartLink: "https://fkrt.it/apple-watch",
+                oldPrice: "₹45,900",
+                newPrice: "₹39,900",
+                category: "Electronics"
+            },
+            {
+                name: "HP Pavilion Gaming Laptop",
+                image: "https://images.unsplash.com/photo-1603302576837-37561b2e2302?w=400",
+                amazonLink: "https://amzn.to/hp-laptop",
+                flipkartLink: "https://fkrt.it/hp-laptop",
+                oldPrice: "₹75,990",
+                newPrice: "₹62,990",
+                category: "Electronics"
+            },
+            {
+                name: "Levi's Men's Jeans",
+                image: "https://images.unsplash.com/photo-1542272604-787c3835535d?w=400",
+                amazonLink: "https://amzn.to/levis-jeans",
+                flipkartLink: "https://fkrt.it/levis-jeans",
+                oldPrice: "₹2,999",
+                newPrice: "₹1,499",
+                category: "Fashion"
+            },
+            {
+                name: "Nike Air Max Shoes",
+                image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400",
+                amazonLink: "https://amzn.to/nike-shoes",
+                flipkartLink: "https://fkrt.it/nike-shoes",
+                oldPrice: "₹8,995",
+                newPrice: "₹6,495",
+                category: "Fashion"
+            },
+            {
+                name: "Allen Solly Women's Dress",
+                image: "https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=400",
+                amazonLink: "https://amzn.to/allen-dress",
+                flipkartLink: "https://fkrt.it/allen-dress",
+                oldPrice: "₹3,999",
+                newPrice: "₹1,999",
+                category: "Fashion"
+            },
+            {
+                name: "Decorative Diya Set (12 Pieces)",
+                image: "https://images.unsplash.com/photo-1605811345633-7f9f4239a031?w=400",
+                amazonLink: "https://amzn.to/diya-set",
+                flipkartLink: "https://fkrt.it/diya-set",
+                oldPrice: "₹1,299",
+                newPrice: "₹599",
+                category: "Home Decor"
+            },
+            {
+                name: "LED String Lights (10M)",
+                image: "https://images.unsplash.com/photo-1513506003901-1e6a229e2d15?w=400",
+                amazonLink: "https://amzn.to/led-lights",
+                flipkartLink: "https://fkrt.it/led-lights",
+                oldPrice: "₹999",
+                newPrice: "₹449",
+                category: "Home Decor"
+            },
+            {
+                name: "Wall Hanging Ganesh Statue",
+                image: "https://images.unsplash.com/photo-1582735689369-4fe89db7114c?w=400",
+                amazonLink: "https://amzn.to/ganesh-statue",
+                flipkartLink: "https://fkrt.it/ganesh-statue",
+                oldPrice: "₹2,499",
+                newPrice: "₹1,299",
+                category: "Home Decor"
+            },
+            {
+                name: "Rangoli Stencil Set",
+                image: "https://images.unsplash.com/photo-1509023464722-18d996393ca8?w=400",
+                amazonLink: "https://amzn.to/rangoli-set",
+                flipkartLink: "https://fkrt.it/rangoli-set",
+                oldPrice: "₹799",
+                newPrice: "₹349",
+                category: "Home Decor"
+            }
+        ];
+
+        // Calculate discount percentage
+        function calculateDiscount(oldPrice, newPrice) {
+            const old = parseInt(oldPrice.replace(/[^\d]/g, ''));
+            const newP = parseInt(newPrice.replace(/[^\d]/g, ''));
+            return Math.round(((old - newP) / old) * 100);
+        }
+
+        // Render Products
+        function renderProducts(productsToRender) {
+            const grid = document.getElementById('productGrid');
+            const noResults = document.getElementById('noResults');
+            
+            if (productsToRender.length === 0) {
+                grid.style.display = 'none';
+                noResults.style.display = 'block';
+                return;
+            }
+            
+            grid.style.display = 'grid';
+            noResults.style.display = 'none';
+            
+            grid.innerHTML = productsToRender.map(product => {
+                const discount = calculateDiscount(product.oldPrice, product.newPrice);
+                return `
+                    <div class="product-card">
+                        <img src="${product.image}" alt="${product.name}" class="product-image">
+                        <div class="product-name">${product.name}</div>
+                        <div class="price-section">
+                            <span class="old-price">${product.oldPrice}</span>
+                            <span class="new-price">${product.newPrice}</span>
+                            <div class="discount-badge">${discount}% OFF</div>
+                        </div>
+                        <div class="button-group">
+                            <a href="${product.amazonLink}" target="_blank" class="buy-btn amazon-btn">
+                                Buy on Amazon
+                            </a>
+                            <a href="${product.flipkartLink}" target="_blank" class="buy-btn flipkart-btn">
+                                Buy on Flipkart
+                            </a>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // Initial render
+        renderProducts(products);
+
+        // Filter Functionality
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        let currentCategory = 'all';
+        let searchQuery = '';
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                currentCategory = btn.dataset.category;
+                filterProducts();
+            });
+        });
+
+        // Search Functionality
+        const searchBar = document.getElementById('searchBar');
+        searchBar.addEventListener('input', (e) => {
+            searchQuery = e.target.value.toLowerCase();
+            filterProducts();
+        });
+
+        function filterProducts() {
+            let filtered = products;
+            
+            if (currentCategory !== 'all') {
+                filtered = filtered.filter(p => p.category === currentCategory);
+            }
+            
+            if (searchQuery) {
+                filtered = filtered.filter(p => 
+                    p.name.toLowerCase().includes(searchQuery) ||
+                    p.category.toLowerCase().includes(searchQuery)
+                );
+            }
+            
+            renderProducts(filtered);
+        }
+
+        // Countdown Timer
+        function updateCountdown() {
+            const diwaliDate = new Date('2025-10-20T23:59:59');
+            const now = new Date();
+            const diff = diwaliDate - now;
+            
+            if (diff > 0) {
+                const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+                
+                document.getElementById('countdown').textContent = 
+                    `${days}d ${hours}h ${minutes}m ${seconds}s`;
+            } else {
+                document.getElementById('countdown').textContent = 'Sale Ended!';
+            }
+        }
+
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+
+        // Create Diwali Lights
+        function createLights() {
+            const container = document.getElementById('lights');
+            const colors = ['#ff6600', '#ff9933', '#ffd700', '#ff0066', '#00ff88'];
+            
+            for (let i = 0; i < 50; i++) {
+                const light = document.createElement('div');
+                light.className = 'light';
+                light.style.left = Math.random() * 100 + '%';
+                light.style.top = Math.random() * 100 + '%';
+                light.style.background = colors[Math.floor(Math.random() * colors.length)];
+                light.style.animationDelay = Math.random() * 2 + 's';
+                light.style.boxShadow = `0 0 10px ${colors[Math.floor(Math.random() * colors.length)]}`;
+                container.appendChild(light);
+            }
+        }
+
+        createLights();
+    </script>
+</body>
+</html>
